@@ -1,0 +1,114 @@
+/* SupplyDesk Interface V2 — preview-only visual system.
+   Existing Supabase, ordering, inventory and role logic remains in app/page.tsx. */
+.supplydesk-v2 {
+  --v2-ink:#13223b;--v2-muted:#718097;--v2-line:#e5ebf3;--v2-teal:#087f83;--v2-teal-dark:#075e66;
+  background:#f4f7fa;color:var(--v2-ink);
+}
+.supplydesk-v2 .sidebar {
+  background:#fff;color:#26354d;border-right:1px solid #e8edf3;box-shadow:8px 0 30px #18334b08;
+}
+.supplydesk-v2 .brand {border-bottom:1px solid #edf1f5}
+.supplydesk-v2 .brand strong{color:#14243b;font-size:19px;letter-spacing:-.7px}
+.supplydesk-v2 .brand small{color:#8290a3;letter-spacing:1.4px}
+.supplydesk-v2 .brand-mark{background:linear-gradient(145deg,#0c777e,#125b70);color:#fff;border-radius:13px;box-shadow:0 7px 16px #0b70742c}
+.supplydesk-v2 .workspace-label,.supplydesk-v2 .nav-label{color:#95a1b1;letter-spacing:1.4px;font-weight:800}
+.supplydesk-v2 .signed-in-badge{background:#f5f8fa;border:1px solid #e9eef3;border-radius:13px}
+.supplydesk-v2 .signed-in-badge strong,.supplydesk-v2 .user-info strong{color:#24354b}
+.supplydesk-v2 .signed-in-badge small,.supplydesk-v2 .user-info small{color:#8492a4}
+.supplydesk-v2 .signed-in-dot,.supplydesk-v2 .online-dot{background:#1c9a91}
+.supplydesk-v2 .sidebar .nav-item{color:#617187;border-radius:10px;font-weight:650;transition:all .18s ease}
+.supplydesk-v2 .sidebar .nav-item:hover{background:#f0f7f7;color:#08767b;transform:translateX(2px)}
+.supplydesk-v2 .sidebar .nav-item.selected{background:#e7f4f3;color:#08777d;box-shadow:inset 3px 0 #0b8588}
+.supplydesk-v2 .sidebar .nav-item.selected svg{color:#08777d}
+.supplydesk-v2 .help-card{background:linear-gradient(145deg,#f1f8f8,#f5f7fb);border:1px solid #e5eeee;border-radius:16px}
+.supplydesk-v2 .help-card strong{color:#30445a}
+.supplydesk-v2 .help-card p{color:#8190a2}
+.supplydesk-v2 .help-card button{color:#087a80}
+.supplydesk-v2 .user-mini{border-top:1px solid #edf1f5}
+.supplydesk-v2 .avatar,.supplydesk-v2 .top-avatar{background:#e3f2f1;color:#08777d;font-weight:800}
+.supplydesk-v2 .topbar{background:#ffffffed;border-bottom:1px solid #e8edf3;backdrop-filter:blur(16px)}
+.supplydesk-v2 .breadcrumb{color:#8996a8}
+.supplydesk-v2 .breadcrumb strong{color:#2c3c52}
+.supplydesk-v2 .status-pill{background:#eff8f5;color:#39836e;border:1px solid #dcefe7}
+.supplydesk-v2 .status-pill span{background:#27a47e}
+.supplydesk-v2 .icon-btn{background:#fff;border:1px solid #e8edf3;color:#68788c;border-radius:10px}
+.supplydesk-v2 .icon-btn:hover{background:#f0f7f7;border-color:#cce5e3;color:#08777d}
+.supplydesk-v2 .content-wrap{max-width:1640px;padding-top:28px}
+.supplydesk-v2 .page-heading{display:flex;align-items:flex-end;justify-content:space-between;padding:0;margin:0 0 22px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.supplydesk-v2 .page-heading:after{display:none}
+.supplydesk-v2 .eyebrow{color:#0b8184;letter-spacing:1.45px;font-size:9px}
+.supplydesk-v2 .live-tag{background:#eaf7f4;color:#278b79;border:1px solid #d9eee8}
+.supplydesk-v2 .page-heading h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1.25px;color:#15243a;margin:9px 0 5px}
+.supplydesk-v2 .page-heading p{color:#8290a2;font-size:12px}
+.supplydesk-v2 .btn-primary,.supplydesk-v2 .login-submit{background:linear-gradient(110deg,#08777d,#11959a);border:0;border-radius:10px;box-shadow:0 7px 18px #08777d26}
+.supplydesk-v2 .btn-primary:hover,.supplydesk-v2 .login-submit:hover{background:linear-gradient(110deg,#06656b,#087e84);transform:translateY(-1px)}
+.supplydesk-v2 .btn-outline{background:#fff;border:1px solid #dfe7ee;color:#53647a;border-radius:10px}
+.supplydesk-v2 .btn-outline:hover{border-color:#acd7d5;color:#08777d;background:#f6fbfb}
+.supplydesk-v2 .feature-banner{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(220px,.65fr);align-items:center;gap:22px;min-height:188px;padding:26px 30px;margin-bottom:20px;border:1px solid #194e65;border-radius:19px;background:radial-gradient(ellipse at 80% 15%,#4babb250 0,transparent 34%),linear-gradient(112deg,#102d48 0%,#104e65 55%,#087d80 100%);box-shadow:0 15px 34px #123c5323;overflow:hidden}
+.supplydesk-v2 .banner-symbol{display:grid;place-items:center;width:48px;height:48px;background:#ffffff18;border:1px solid #ffffff30;color:#e9ffff;border-radius:14px}
+.supplydesk-v2 .banner-copy span{color:#a8dedd;font-size:9px;letter-spacing:1.7px;font-weight:800}
+.supplydesk-v2 .banner-copy h2{font-size:clamp(21px,2.4vw,29px);letter-spacing:-.9px;color:#fff;margin:9px 0 7px}
+.supplydesk-v2 .banner-copy p{font-size:11px;color:#d0e7e8;max-width:440px}
+.supplydesk-v2 .banner-art{min-height:130px}
+.supplydesk-v2 .art-ring{border-color:#ffffff2e}
+.supplydesk-v2 .art-box{background:linear-gradient(145deg,#fff,#d6efec);color:#08777d;box-shadow:0 16px 35px #08263b65;border-radius:20px}
+.supplydesk-v2 .art-chip{background:#ffffffed;color:#24465a;border:1px solid #ffffff}
+.supplydesk-v2 .metric-grid{gap:13px;margin-bottom:20px}
+.supplydesk-v2 .metric-card{background:#fff;border:1px solid #e5ebf1;border-radius:15px;box-shadow:0 5px 18px #1a39500a;padding:18px;transition:transform .2s,box-shadow .2s}
+.supplydesk-v2 .metric-card:hover{transform:translateY(-3px);box-shadow:0 13px 25px #1a395014}
+.supplydesk-v2 .metric-card .metric-value{color:#182a40;font-size:25px;letter-spacing:-.7px}
+.supplydesk-v2 .metric-card .metric-top>span{color:#7c8a9c;font-size:10px}
+.supplydesk-v2 .metric-icon{border-radius:11px}
+.supplydesk-v2 .dashboard-grid{gap:16px}
+.supplydesk-v2 .panel,.supplydesk-v2 .catalogue-section,.supplydesk-v2 .settings-card,.supplydesk-v2 .account-panel{background:#fff;border:1px solid #e5ebf1;border-radius:16px;box-shadow:0 5px 20px #1b39500a}
+.supplydesk-v2 .panel{padding:20px}
+.supplydesk-v2 .panel-head h2{color:#1b2d43;font-size:15px;letter-spacing:-.3px}
+.supplydesk-v2 .panel-head p{color:#8996a7;font-size:10px}
+.supplydesk-v2 .text-link{color:#087b80}
+.supplydesk-v2 .orders-table th{background:#f6f9fb;color:#8b98a8}
+.supplydesk-v2 .orders-table td{border-color:#edf1f5;color:#46566b}
+.supplydesk-v2 .orders-table tbody tr:hover{background:#f8fbfb}
+.supplydesk-v2 .stock-summary{background:#f6faf9;border:1px solid #e8f0ee;border-radius:12px}
+.supplydesk-v2 .quick-action{border:1px solid #e8edf2;background:#fbfcfd;border-radius:12px}
+.supplydesk-v2 .quick-action:hover{border-color:#c5e1df;background:#f4fafa}
+.supplydesk-v2 .quick-icon{background:#e8f5f3;color:#087c80;border-radius:10px}
+.supplydesk-v2 .catalogue-section{padding:20px}
+.supplydesk-v2 .catalogue-search{border:1px solid #e2e9ef;border-radius:11px;background:#fff}
+.supplydesk-v2 .catalogue-search:focus-within{border-color:#82c3c0;box-shadow:0 0 0 4px #e9f6f4}
+.supplydesk-v2 .category-chip{background:#fff;border:1px solid #e5ebf0;color:#758396;border-radius:999px}
+.supplydesk-v2 .category-chip.active{background:#e6f4f2;border-color:#d0e9e6;color:#08777d;box-shadow:none}
+.supplydesk-v2 .product-grid{gap:15px}
+.supplydesk-v2 .product-card{background:#fff;border:1px solid #e5ebf0;border-radius:15px;box-shadow:0 4px 17px #18364d0a;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.supplydesk-v2 .product-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #18364d15}
+.supplydesk-v2 .product-visual{background:#f0f5f7}
+.supplydesk-v2 .product-info{padding:14px}
+.supplydesk-v2 .product-title-button{color:#1d3047}
+.supplydesk-v2 .product-title-button:hover{color:#087b80}
+.supplydesk-v2 .product-buy{border-top:1px solid #edf1f4}
+.supplydesk-v2 .product-buy strong{color:#1a2b40}
+.supplydesk-v2 .add-btn{background:#087d83;color:#fff;border-radius:9px}
+.supplydesk-v2 .add-btn:hover{background:#06666d}
+.supplydesk-v2 .cart-drawer{border-left:1px solid #e3eaef;box-shadow:-18px 0 50px #18364d20}
+.supplydesk-v2 .login-screen{background:radial-gradient(ellipse at 15% 10%,#d9efee 0,transparent 36%),radial-gradient(ellipse at 90% 90%,#dceef4 0,transparent 34%),#f4f7fa}
+.supplydesk-v2 .login-card{border:1px solid #e3ebef;border-radius:20px;box-shadow:0 22px 60px #18364d16}
+.supplydesk-v2 .login-role-tabs button.chosen,.supplydesk-v2 .workspace-tabs button.active{background:#e8f5f3;border-color:#a8d5d1;color:#08777d}
+.supplydesk-v2 .dealer-hero{border:1px solid #174b61;background:radial-gradient(ellipse at 80% 20%,#4babb250 0,transparent 34%),linear-gradient(112deg,#102d48 0%,#104e65 55%,#087d80 100%);box-shadow:0 16px 34px #123c5325}
+.supplydesk-v2 .dealer-hero-copy h2 em{color:#9ce0d9}
+.supplydesk-v2 .dealer-hero-kicker{color:#a8dedd}
+.supplydesk-v2 .dealer-hero-stats{background:#ffffff10}
+.supplydesk-v2 .dealer-hero-primary{color:#0d6570}
+.supplydesk-v2 .dealer-hero-secondary{color:#fff}
+.supplydesk-v2 .footer{color:#91a0ae}
+@media(max-width:900px){
+ .supplydesk-v2 .feature-banner{grid-template-columns:auto minmax(0,1fr);padding:22px}
+ .supplydesk-v2 .banner-art{display:none}
+}
+@media(max-width:640px){
+ .supplydesk-v2 .content-wrap{padding-top:20px}
+ .supplydesk-v2 .page-heading{align-items:flex-start;gap:12px}
+ .supplydesk-v2 .feature-banner{grid-template-columns:1fr;gap:12px;padding:19px;border-radius:16px}
+ .supplydesk-v2 .banner-symbol{width:40px;height:40px}
+ .supplydesk-v2 .metric-grid{gap:9px}
+ .supplydesk-v2 .metric-card{padding:13px}
+ .supplydesk-v2 .panel,.supplydesk-v2 .catalogue-section{padding:14px}
+}
