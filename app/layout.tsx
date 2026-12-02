@@ -3,6 +3,7 @@ import PwaRegister from "./pwa-register";
 import PwaInstall from "./pwa-install";
 import "./globals.css";
 import "./supplydesk-redesign.css";
+import "./supplydesk-interface-v2.css";
 
 export const metadata: Metadata = {
   title: "SupplyDesk | Wholesale Operations",
