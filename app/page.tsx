@@ -1155,7 +1155,29 @@ export default function Home() {
           </form>}
           <div className="product-admin-footer"><span>{products.length} products saved in your catalogue</span><span>Saved products are shared with the assigned dealer catalogue subject to database access rules.</span></div>
         </section>}
-        {isCatalogue && (page !== "Overview" || role === "dealer") && <section className="catalogue-section">
+        {role === "dealer" && page === "Product Catalogue" && <section className="dealer-hero" aria-label="Dealer shopping overview">
+          <div className="dealer-hero-copy">
+            <span className="dealer-hero-kicker"><Sparkles size={13}/> YOUR WHOLESALE DESK</span>
+            <h2>Stock up. <em>Stay ahead.</em></h2>
+            <p>Browse your distributor’s catalogue, build a bulk order and keep every purchase in one place.</p>
+            <div className="dealer-hero-actions">
+              <button className="btn dealer-hero-primary" onClick={()=>document.getElementById("dealer-products")?.scrollIntoView({behavior:"smooth",block:"start"})}><Package size={16}/> Explore products <ChevronRight size={16}/></button>
+              <button className="btn dealer-hero-secondary" onClick={()=>setPage("My Orders")}><ClipboardList size={16}/> Track orders</button>
+            </div>
+          </div>
+          <div className="dealer-hero-side">
+            <div className="dealer-hero-orbit orbit-a"/><div className="dealer-hero-orbit orbit-b"/>
+            <div className="dealer-hero-box"><StoreIcon size={34}/></div>
+            <div className="dealer-float-card dealer-float-cart"><ShoppingCart size={15}/><span><strong>{cartCount} items</strong><small>In your cart</small></span></div>
+            <div className="dealer-float-card dealer-float-orders"><ClipboardList size={15}/><span><strong>{orders.length} orders</strong><small>Order history</small></span></div>
+          </div>
+          <div className="dealer-hero-stats">
+            <div><span>AVAILABLE PRODUCTS</span><strong>{products.length.toLocaleString("en-IN")}</strong><small>From your distributor</small></div>
+            <div><span>YOUR ORDERS</span><strong>{orders.length.toLocaleString("en-IN")}</strong><small>Placed so far</small></div>
+            <div><span>NEEDS ATTENTION</span><strong>{orders.filter(o=>["Pending","Processing","Accepted","Ready For Dispatch","Dispatched","Out for Delivery"].includes(o.status)).length.toLocaleString("en-IN")}</strong><small>Not yet delivered</small></div>
+          </div>
+        </section>}
+        {isCatalogue && (page !== "Overview" || role === "dealer") && <section className="catalogue-section" id="dealer-products">
           <div className="catalogue-toolbar"><label className="search-box catalogue-search"><Search size={18}/><input aria-label="Search products" placeholder="Search by product name, SKU, brand or category..." value={search} onChange={e=>setSearch(e.target.value)}/>{search && <button type="button" onClick={()=>setSearch("")} aria-label="Clear search"><X size={15}/></button>}</label><div className="catalogue-toolbar-actions"><span className="catalogue-result-count">{groupedFiltered.length} {groupedFiltered.length === 1 ? "product" : "products"}</span>{role === "dealer" && <button className="btn btn-outline cart-toolbar" onClick={()=>setShowCart(true)}><ShoppingCart size={16}/> Cart ({cartCount})</button>}</div></div>
           <div className="category-row">{productCategories.map(c=><button key={c} className={category===c?"category-chip active":"category-chip"} onClick={()=>setCategory(c)}>{c}</button>)}</div>
           {productError && role === "dealer" && <div className="empty-state"><AlertTriangle size={26}/><h3>Could not load the catalogue</h3><p>{productError}</p></div>}
