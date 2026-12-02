@@ -1,0 +1,134 @@
+/* SupplyDesk visual refresh — isolated to the redesign branch.
+   Keeps existing role checks, Supabase calls, order flows and catalogue components intact. */
+:root {
+  --sd-blue:#2436c8;
+  --sd-blue-deep:#101b4a;
+  --sd-ink:#101a3a;
+  --sd-muted:#65708d;
+  --sd-line:#e5eaf7;
+  --sd-surface:#ffffff;
+  --sd-canvas:#f3f6ff;
+}
+html,body { background:var(--sd-canvas); color:var(--sd-ink); }
+.app-shell { background:linear-gradient(135deg,#f7f8ff 0%,#eef3ff 52%,#f8faff 100%); }
+.sidebar {
+  background:linear-gradient(180deg,#111c4b 0%,#18245d 100%);
+  color:#eef2ff; border-right:0; box-shadow:8px 0 32px #17245a12;
+}
+.sidebar .brand { border-bottom:1px solid #ffffff18; }
+.sidebar .brand strong { color:#fff; letter-spacing:-.8px; }
+.sidebar .brand small,.sidebar .workspace-label,.sidebar .nav-label { color:#aebbe8; }
+.sidebar .brand-mark { background:#fff;color:#2436c8;border-radius:12px; }
+.signed-in-badge { background:#ffffff12;border:1px solid #ffffff18;border-radius:13px; }
+.signed-in-badge strong,.user-info strong { color:#fff; }
+.signed-in-badge small,.user-info small { color:#b8c5ef; }
+.sidebar .nav-item { color:#cbd4f3;border-radius:10px;transition:background .2s,transform .2s; }
+.sidebar .nav-item:hover { background:#ffffff12;transform:translateX(2px); }
+.sidebar .nav-item.selected { background:linear-gradient(100deg,#4355e8,#3545c4);color:#fff;box-shadow:0 8px 20px #0a123d55; }
+.sidebar .nav-item.selected svg { color:#fff; }
+.help-card { background:#ffffff10;border:1px solid #ffffff20;border-radius:14px; }
+.help-card strong,.help-card p { color:#eef2ff; }
+.help-card button { color:#cbd5ff; }
+.user-mini { border-top:1px solid #ffffff1b; }
+.avatar,.top-avatar { background:#e9edff;color:#2639c7;font-weight:800; }
+.main-area { background:transparent; }
+.topbar {
+  background:#ffffffd9;border-bottom:1px solid #e7ebf7;
+  backdrop-filter:blur(18px);box-shadow:0 4px 22px #1b2c6810;
+}
+.breadcrumb { color:#7b86a2; }
+.breadcrumb strong { color:var(--sd-ink); }
+.status-pill { background:#effbf5;color:#23835a;border:1px solid #d8f1e4;border-radius:999px; }
+.status-pill span { background:#2cb77b; }
+.icon-btn { border-color:#e5e9f5;background:#fff;color:#45517b;border-radius:11px; }
+.icon-btn:hover { border-color:#b9c4fa;color:var(--sd-blue);background:#f5f6ff; }
+.content-wrap { max-width:1600px; }
+.page-heading {
+  padding:28px 30px;margin:0 0 24px;border:1px solid #e4e9fb;border-radius:22px;
+  background:radial-gradient(ellipse at 90% 10%,#dce2ff 0,transparent 36%),linear-gradient(120deg,#fff 0%,#f4f6ff 100%);
+  box-shadow:0 14px 36px #253a9510;position:relative;overflow:hidden;
+}
+.page-heading:after { content:"";position:absolute;width:230px;height:230px;border:1px solid #8291ff35;border-radius:50%;right:7%;top:-155px;box-shadow:0 0 0 24px #8291ff0b,0 0 0 50px #8291ff08;pointer-events:none; }
+.page-heading h1 { color:var(--sd-ink);font-size:clamp(25px,3vw,36px);letter-spacing:-1.4px; }
+.page-heading p { color:var(--sd-muted);max-width:650px; }
+.eyebrow { color:#4658d8;letter-spacing:1.25px;font-weight:800; }
+.live-tag { background:#eafbf2;color:#21845b;border:1px solid #d4f2e1;border-radius:999px;padding:4px 8px; }
+.btn-primary,.login-submit {
+  background:linear-gradient(110deg,#2538c8,#4d5bea);border:0;color:#fff;
+  box-shadow:0 8px 18px #3446ce2b;border-radius:10px;transition:transform .18s,box-shadow .18s;
+}
+.btn-primary:hover,.login-submit:hover { background:linear-gradient(110deg,#1e2eaf,#3e4edb);transform:translateY(-1px);box-shadow:0 12px 24px #3446ce3b; }
+.btn-outline { border:1px solid #d7def4;background:#fff;color:#25315b;border-radius:10px; }
+.btn-outline:hover { border-color:#9ba9f3;background:#f6f7ff;color:#2638bd; }
+.metric-card,.panel,.catalogue-section,.settings-card,.account-panel {
+  background:#fff;border:1px solid #e4e9f7;border-radius:17px;
+  box-shadow:0 8px 24px #1e326c0b;
+}
+.metric-card { padding:20px;border-radius:16px;transition:transform .2s,box-shadow .2s; }
+.metric-card:hover,.product-card:hover { transform:translateY(-3px);box-shadow:0 15px 32px #20366e16; }
+.metric-card .metric-value { color:var(--sd-ink);font-size:28px;letter-spacing:-1px; }
+.metric-card .metric-top>span { color:#687492;font-weight:650; }
+.metric-icon { border-radius:12px; }
+.feature-banner {
+  border:1px solid #dce2ff;border-radius:20px;
+  background:radial-gradient(circle at 82% 50%,#7785ff40 0,transparent 27%),linear-gradient(110deg,#18275f 0%,#293db4 60%,#5263e7 100%);
+  box-shadow:0 16px 34px #2638a32b;overflow:hidden;
+}
+.feature-banner .banner-copy h2,.feature-banner .banner-copy p,.feature-banner .banner-copy span { color:#fff; }
+.feature-banner .banner-copy span { color:#c9d0ff; }
+.banner-symbol { background:#ffffff20;color:#fff;border:1px solid #ffffff30;border-radius:13px; }
+.art-box { background:linear-gradient(145deg,#fff,#dfe5ff);color:#293bbd;box-shadow:0 16px 40px #101b4a55; }
+.art-chip { border:1px solid #ffffff60;box-shadow:0 8px 20px #111d4b35; }
+.panel { padding:22px; }
+.panel-head h2 { color:var(--sd-ink);letter-spacing:-.5px; }
+.panel-head p { color:#7b86a1; }
+.text-link { color:#3448cf; }
+.text-link:hover { color:#1c2b9c; }
+.orders-table th { color:#7782a0;background:#f7f8ff; }
+.orders-table td { border-color:#edf0f8;color:#35405f; }
+.orders-table tbody tr:hover { background:#f8f9ff; }
+.status { border-radius:999px;padding:5px 9px;font-weight:750; }
+.stock-summary { background:#f6f7ff;border:1px solid #e8ebfb;border-radius:13px; }
+.quick-action { border:1px solid #e8ecf8;border-radius:12px;background:#fbfcff; }
+.quick-action:hover { border-color:#c5cdf8;background:#f4f6ff; }
+.quick-icon { background:#edf0ff;color:#3d50d6;border-radius:10px; }
+.catalogue-section { padding:22px; }
+.catalogue-toolbar { gap:16px; }
+.catalogue-search { border:1px solid #dfe5f5;border-radius:12px;background:#fff; }
+.catalogue-search:focus-within { border-color:#7d8bf0;box-shadow:0 0 0 4px #e9ecff; }
+.category-chip { border:1px solid #e2e7f5;background:#fff;color:#66718e;border-radius:999px; }
+.category-chip.active { background:#273ac9;border-color:#273ac9;color:#fff;box-shadow:0 5px 14px #293bc52b; }
+.product-grid { gap:16px; }
+.product-card { border:1px solid #e5e9f5;border-radius:15px;background:#fff;box-shadow:0 5px 18px #20366e0a;overflow:hidden;transition:transform .2s,box-shadow .2s; }
+.product-visual { background:linear-gradient(145deg,#f5f7ff,#e9edff);border-radius:0; }
+.product-category { background:#fff;color:#4052cb;border-radius:999px; }
+.stock-label { background:#fff;color:#39845f;border-radius:999px; }
+.product-info { padding:15px; }
+.product-title-button { color:#172348;font-size:13px; }
+.product-title-button:hover { color:#3548d0; }
+.product-info .sku,.product-info p { color:#78829d; }
+.product-buy { border-top:1px solid #edf0f8; }
+.product-buy strong { color:#172348;font-size:17px; }
+.add-btn { background:#2538c8;color:#fff;border-radius:9px;box-shadow:0 5px 12px #2538c82b; }
+.add-btn:hover { background:#1b2ba7; }
+.variant-picker { border-color:#e0e5f4;border-radius:8px; }
+.cart-drawer { border-left:1px solid #e2e7f4;box-shadow:-20px 0 60px #18265725; }
+.drawer-head h2 { color:#16234b; }
+.checkout-btn { width:100%; }
+.footer { color:#8993ad; }
+.login-screen { background:radial-gradient(ellipse at 15% 10%,#dfe5ff 0,transparent 36%),radial-gradient(ellipse at 90% 90%,#dceeff 0,transparent 34%),#f4f6ff; }
+.login-card { border:1px solid #e3e8f7;border-radius:22px;box-shadow:0 24px 70px #1b2b6818; }
+.login-card h1 { color:#14204a;letter-spacing:-1px; }
+.login-role-tabs button.chosen,.workspace-tabs button.active { background:#eef0ff;border-color:#aeb9ff;color:#293cc4; }
+.login-form input,.login-form select { border-color:#dfe5f4;border-radius:9px; }
+.login-form input:focus { border-color:#7181ef;box-shadow:0 0 0 3px #e9ecff; }
+@media(max-width:900px) {
+  .page-heading { padding:22px 20px;border-radius:17px; }
+  .content-wrap { padding-left:18px;padding-right:18px; }
+}
+@media(max-width:640px) {
+  .page-heading { padding:19px 16px;margin-bottom:16px; }
+  .page-heading h1 { font-size:25px; }
+  .catalogue-section,.panel { padding:15px;border-radius:14px; }
+  .metric-card { padding:15px; }
+}
