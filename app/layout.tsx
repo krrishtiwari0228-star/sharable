@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import PwaRegister from "./pwa-register";
 import PwaInstall from "./pwa-install";
 import "./globals.css";
+import "./supplydesk-redesign.css";
 
 export const metadata: Metadata = {
   title: "SupplyDesk | Wholesale Operations",
