@@ -107,6 +107,49 @@ alter table public.privacy_processor_register enable row level security;
 revoke all on public.privacy_processor_register from anon, authenticated;
 -- No client-facing policy: processor inventory is an internal governance record.
 
+
+create table if not exists public.privacy_retention_schedule (
+  id uuid primary key default gen_random_uuid(),
+  data_category text not null unique,
+  processing_purpose text not null,
+  retention_trigger text not null,
+  retention_days integer check (retention_days is null or retention_days >= 0),
+  legal_hold_allowed boolean not null default true,
+  deletion_method text not null,
+  legal_basis_notes text,
+  approved_by text,
+  approved_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.privacy_retention_schedule enable row level security;
+revoke all on public.privacy_retention_schedule from public, anon, authenticated;
+
+create table if not exists public.privacy_incidents (
+  id uuid primary key default gen_random_uuid(),
+  incident_reference text not null unique,
+  discovered_at timestamptz not null,
+  incident_start_at timestamptz,
+  incident_end_at timestamptz,
+  incident_status text not null default 'triage'
+    check (incident_status in ('triage', 'contained', 'investigating', 'notifying', 'resolved', 'closed')),
+  incident_summary text not null,
+  affected_data_categories text[] not null default '{}',
+  estimated_affected_principals integer check (estimated_affected_principals is null or estimated_affected_principals >= 0),
+  board_initial_notice_at timestamptz,
+  board_detailed_notice_at timestamptz,
+  principal_notice_started_at timestamptz,
+  containment_actions text,
+  remediation_actions text,
+  incident_owner text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.privacy_incidents enable row level security;
+revoke all on public.privacy_incidents from public, anon, authenticated;
+
 comment on table public.privacy_notice_acknowledgements is
   'Server-recorded signup acknowledgement of a versioned privacy notice and terms; not a substitute for purpose-specific consent where consent is the lawful basis.';
 comment on table public.privacy_requests is
@@ -191,3 +234,8 @@ drop trigger if exists supplydesk_guard_dealer_profile_tenant_fields on public.d
 create trigger supplydesk_guard_dealer_profile_tenant_fields
   before update on public.dealer_profiles
   for each row execute function public.guard_dealer_profile_tenant_fields();
+
+comment on table public.privacy_retention_schedule is
+  'Internal retention schedule register. Populate and approve actual periods before enabling automated deletion.';
+comment on table public.privacy_incidents is
+  'Internal personal-data incident register. This table does not detect incidents or send statutory notices automatically.';
