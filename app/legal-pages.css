@@ -22,3 +22,28 @@
 @media(max-width:700px){.cookie-consent{left:10px;right:10px;bottom:10px;display:block;padding:14px}.cookie-actions{margin-top:12px}.cookie-actions button{flex:1}.legal-page{padding:16px 10px}.legal-card{border-radius:15px}.footer-legal-links{gap:9px 12px}}
 
 .checkout-price-disclosure{margin:9px 0 4px;padding:10px 11px;border-radius:9px;background:#f5f8fa;color:#65758a;font-size:10px;line-height:1.55}
+
+
+.privacy-center h2{font-size:17px;color:#1c3047;margin:0 0 12px}
+.privacy-export-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-top:1px solid #edf1f4;border-bottom:1px solid #edf1f4}
+.privacy-export-row strong{font-size:14px;color:#20334a}.privacy-export-row p{font-size:12px;line-height:1.6;color:#6a7a8d;margin:5px 0 0}
+.privacy-action{border:0;border-radius:9px;background:#087d83;color:#fff;padding:11px 15px;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}
+.privacy-action:disabled{opacity:.6;cursor:wait}
+.privacy-request-form{display:grid;gap:13px;padding:22px 0;border-bottom:1px solid #edf1f4}
+.privacy-request-form label{display:grid;gap:6px;color:#34485e;font-size:12px;font-weight:700}
+.privacy-request-form select,.privacy-request-form textarea{width:100%;border:1px solid #dce5e9;border-radius:9px;background:#fff;padding:11px 12px;color:#25384e;font:inherit;font-size:13px}
+.privacy-request-form textarea{resize:vertical;line-height:1.6}
+.privacy-request-form .privacy-action{justify-self:start}
+.privacy-request-history{padding:22px 0}
+.privacy-request-history>p{color:#718094;font-size:12px}
+.privacy-request-item{padding:13px 0;border-top:1px solid #edf1f4}
+.privacy-request-item>div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.privacy-request-item strong{font-size:12px;color:#25384e}
+.privacy-request-item span,.privacy-request-item small{font-size:10px;color:#7a8999}
+.privacy-request-item>p{font-size:12px;line-height:1.6;color:#66768a;margin:8px 0}
+.privacy-request-status{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:20px;background:#edf5f5;color:#08777c!important;text-transform:capitalize}
+.privacy-request-item .privacy-response{padding:9px 10px;border-left:2px solid #087d83;background:#f4f8f8}
+.privacy-success{padding:10px 12px;border-radius:9px;background:#edf8f1;color:#24633b;font-size:12px}
+.privacy-error{padding:10px 12px;border-radius:9px;background:#fff1ef;color:#9b3025;font-size:12px}
+.privacy-contact-note{font-size:11px;line-height:1.7;color:#77869a}.privacy-contact-note a{color:#087b80;font-weight:700}
+@media(max-width:600px){.privacy-export-row{align-items:flex-start;flex-direction:column}.privacy-action{width:100%}.privacy-request-item>div{align-items:flex-start;flex-direction:column}}
