@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import PwaRegister from "./pwa-register";
 import PwaInstall from "./pwa-install";
+import CookieConsent from "./cookie-consent";
 import "./globals.css";
 import "./supplydesk-redesign.css";
 import "./supplydesk-interface-v2.css";
+import "./legal-pages.css";
 
 export const metadata: Metadata = {
   title: "SupplyDesk | Wholesale Operations",
@@ -21,5 +23,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><PwaRegister /><PwaInstall />{children}</body></html>;
+  return <html lang="en"><body><PwaRegister /><PwaInstall />{children}<CookieConsent /></body></html>;
 }
