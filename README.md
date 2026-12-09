@@ -39,3 +39,10 @@ A responsive B2B wholesale ordering prototype for crockery, glassware, kitchenwa
 8. Never expose a Supabase service-role key in client code.
 
 The updated `supabase/schema.sql` is a new-project schema design. Review it before applying to any existing database; it is not a migration for a database that already contains production data.
+
+## Privacy and DPDP engineering
+- The `/privacy-center` route provides authenticated personal-data export and privacy request intake.
+- Review `docs/dpdp-implementation-status.md` before launch; it records the repository data inventory, implementation status, legal commencement timeline and remaining operational requirements.
+- `supabase/privacy_foundation.sql` is a migration for the existing database. Back up and inspect the live schema before applying it in Supabase SQL Editor; it has not been applied automatically.
+- The Privacy Centre records requests but does not automatically fulfil erasure, correction, consent withdrawal or grievance requests. A restricted operator workflow and retention/legal-hold process are still required.
+- Do not claim DPDP compliance until the actual processors, data locations, retention schedule, lawful purposes, security safeguards, incident response and business/grievance details have been verified and reviewed.
