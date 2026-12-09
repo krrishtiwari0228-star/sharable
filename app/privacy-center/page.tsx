@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 
@@ -39,7 +39,7 @@ export default function PrivacyCenterPage() {
     return data.session.access_token;
   }
 
-  async function loadRequests() {
+  const loadRequests = useCallback(async () => {
     try {
       const token = await getToken();
       const response = await fetch("/api/privacy/requests", {
@@ -52,9 +52,9 @@ export default function PrivacyCenterPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load privacy requests.");
     } finally { setLoading(false); }
-  }
+  }, []);
 
-  useEffect(() => { void loadRequests(); }, []);
+  useEffect(() => { void loadRequests(); }, [loadRequests]);
 
   async function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
