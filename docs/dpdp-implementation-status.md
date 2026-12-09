@@ -10,7 +10,7 @@ This document tracks engineering work against the Digital Personal Data Protecti
 
 The Rules were notified in the Gazette on 13 November 2025. Rules 1, 2 and 17–21 commenced on publication; Rule 4 commences one year after publication; Rules 3, 5–16, 22 and 23 commence eighteen months after publication. The Act's commencement notification similarly stages the substantive provisions, including sections 3–17, eighteen months after 13 November 2025.
 
-For planning, the eighteen-month date is 13 May 2027. Do not treat the staged commencement as permission to delay privacy engineering; complete implementation and legal review before the relevant provisions commence. Verify any later corrigenda, notifications and amendments before launch.
+For planning, the eighteen-month date is 13 May 2027. As of 9 December 2026, Rule 4 and section 6(9) (Consent Manager registration) have passed their one-year commencement date; SupplyDesk should not describe itself as a registered Consent Manager or offer that regulated service unless it separately qualifies and is registered. The substantive Data Fiduciary duties and rights are scheduled for the eighteen-month phase. The October 2026 Removal of Difficulties Order (S.O. 5458(E)) made textual corrections to sections 9(1) and 10(2)(c)(ii), but did not change the commencement schedule. Do not treat the staged commencement as permission to delay privacy engineering; complete implementation and legal review before the relevant provisions commence.
 
 ## Data inventory observed in repository
 
