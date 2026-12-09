@@ -1,0 +1,22 @@
+
+/* Legal, transparency and cookie-preference pages */
+.legal-page{min-height:100vh;padding:40px 18px;background:linear-gradient(145deg,#f3f7fa,#edf4f5);color:#1b2d43}
+.legal-card{max-width:850px;margin:0 auto;padding:clamp(24px,5vw,52px);background:#fff;border:1px solid #e3ebef;border-radius:20px;box-shadow:0 18px 50px #18364d12}
+.legal-back{display:inline-flex;color:#087b80;text-decoration:none;font-size:13px;font-weight:700;margin-bottom:22px}
+.legal-eyebrow{display:block;color:#0b8184;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:12px 0}
+.legal-card h1{font-size:clamp(30px,5vw,42px);letter-spacing:-1.5px;margin:8px 0 12px;color:#14243b}
+.legal-intro{font-size:15px;line-height:1.75;color:#64758a;margin:0 0 24px}
+.legal-review-note{display:grid;gap:5px;padding:14px 16px;border:1px solid #f1dfb7;background:#fff9eb;border-radius:12px;color:#75531d;font-size:12px;line-height:1.6;margin:0 0 28px}
+.legal-section{padding:18px 0;border-top:1px solid #edf1f4}
+.legal-section h2{font-size:16px;color:#1c3047;margin:0 0 8px}
+.legal-section p{font-size:13px;line-height:1.8;color:#637388;margin:0}
+.legal-updated{font-size:11px;color:#8a98a8;margin:24px 0}
+.cookie-consent{position:fixed;z-index:1000;left:20px;right:20px;bottom:20px;max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:17px 19px;background:#fff;border:1px solid #dfe8eb;border-radius:16px;box-shadow:0 18px 55px #122d3b2b;color:#20334a}
+.cookie-copy{min-width:0}.cookie-copy strong{font-size:14px}.cookie-copy p{font-size:11px;line-height:1.65;color:#6e7d90;margin:5px 0 0}.cookie-copy a{color:#087b80;font-weight:700}
+.cookie-actions{display:flex;flex-wrap:wrap;gap:7px;flex-shrink:0}.cookie-actions button{border-radius:9px;padding:9px 12px;font-size:11px;font-weight:750;border:1px solid #dfe7eb;background:#fff;color:#42566c}.cookie-actions .cookie-accept{background:#087d83;border-color:#087d83;color:#fff}.cookie-actions .cookie-reject:hover,.cookie-actions .cookie-settings:hover{background:#f2f7f7}
+.cookie-optional{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#42566c}.cookie-optional input{accent-color:#087d83}
+.legal-consent-row{display:flex;align-items:flex-start;gap:9px;color:#66768a;font-size:11px;line-height:1.6;margin:8px 0 12px}.legal-consent-row input{margin-top:3px;accent-color:#087d83;flex:0 0 auto}.legal-consent-row a{color:#087b80;font-weight:700}
+.checkout-legal-consent{display:flex;align-items:flex-start;gap:8px;font-size:10px;line-height:1.55;color:#65758a;margin:12px 0}.checkout-legal-consent input{margin-top:2px;accent-color:#087d83}
+.footer-legal-links{display:flex;flex-wrap:wrap;gap:10px 15px;margin-top:10px}.footer-legal-links a,.footer-legal-links button{border:0;background:none;padding:0;color:#74869a;font:inherit;font-size:10px;text-decoration:none;cursor:pointer}.footer-legal-links a:hover,.footer-legal-links button:hover{color:#087b80}
+.product-image-rights{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.5;color:#65758a;margin:12px 0}.product-image-rights input{margin-top:2px;accent-color:#087d83}
+@media(max-width:700px){.cookie-consent{left:10px;right:10px;bottom:10px;display:block;padding:14px}.cookie-actions{margin-top:12px}.cookie-actions button{flex:1}.legal-page{padding:16px 10px}.legal-card{border-radius:15px}.footer-legal-links{gap:9px 12px}}
