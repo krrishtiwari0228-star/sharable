@@ -12,6 +12,9 @@ export default function CookieConsent() {
   const [analytics, setAnalytics] = useState(false);
   useEffect(() => {
     try { setVisible(!window.localStorage.getItem(KEY)); } catch { setVisible(true); }
+    const openPreferences = () => { setDetails(true); setVisible(true); };
+    window.addEventListener("supplydesk:open-cookie-preferences", openPreferences);
+    return () => window.removeEventListener("supplydesk:open-cookie-preferences", openPreferences);
   }, []);
   const save = (choice: Choice) => {
     try { window.localStorage.setItem(KEY, JSON.stringify({ choice, analytics: choice === "accepted" || (choice === "custom" && analytics), savedAt: new Date().toISOString() })); } catch { /* Preferences remain session-only if storage is unavailable. */ }
