@@ -257,6 +257,8 @@ export default function Home() {
   const [signupAddress, setSignupAddress] = useState("");
   const [signupCity, setSignupCity] = useState("Pune");
   const [signupPhone, setSignupPhone] = useState("");
+  const [signupConsent, setSignupConsent] = useState(false);
+  const [checkoutConsent, setCheckoutConsent] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [page, setPage] = useState("Overview");
   const [products, setProducts] = useState<Product[]>([]);
@@ -879,6 +881,7 @@ export default function Home() {
   };
   const placeOrder = async () => {
     if (role !== "dealer" || !cart.length || orderBusy) return;
+    if (!checkoutConsent) { flash("Please confirm the order terms before placing your order."); return; }
     const supabase = getSupabaseBrowserClient();
     if (!supabase) { flash("Database connection is unavailable."); return; }
     setOrderBusy(true);
@@ -902,7 +905,7 @@ export default function Home() {
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Could not place your order.");
-      setCart([]); setShowCart(false); setPage("My Orders");
+      setCart([]); setCheckoutConsent(false); setShowCart(false); setPage("My Orders");
       setOrdersRefreshKey(value => value + 1);
       flash("Order placed successfully and sent to your distributor.");
     } catch (error) { flash(error instanceof Error ? error.message : "Could not place your order."); }
@@ -954,6 +957,7 @@ export default function Home() {
           return;
         }
         if (authMode === "signup") {
+          if (!signupConsent) { setLoginError("Please agree to the Privacy Policy and Terms & Conditions to create an account."); return; }
           const isDistributorSignup = loginRole === "distributor";
           if (!signupName.trim() || !signupBusiness.trim() || !signupAddress.trim() || (!isDistributorSignup && !signupCity.trim()) || !loginEmail.trim() || loginPassword.length < 8) { setLoginError("Complete all required fields and use a password of at least 8 characters."); return; }
           setAuthBusy(true);
@@ -1033,6 +1037,7 @@ export default function Home() {
           <label>Email<input type="email" value={loginEmail} onChange={e=>setLoginEmail(e.target.value)} placeholder={loginRole==="dealer"?"dealer@example.com":"admin@example.com"} autoComplete="username" required/></label>
           <label>Password<input type="password" value={loginPassword} onChange={e=>setLoginPassword(e.target.value)} placeholder={authMode === "signup" ? "At least 8 characters" : "Enter your password"} autoComplete={authMode === "signup" ? "new-password" : "current-password"} minLength={authMode === "signup" ? 8 : undefined} required/></label>
         </>}
+        {authMode === "signup" && !resetMode && <label className="legal-consent-row"><input type="checkbox" checked={signupConsent} onChange={e=>setSignupConsent(e.target.checked)} required/><span>I agree to the <a href="/legal/privacy" target="_blank" rel="noreferrer">Privacy Policy</a> and <a href="/legal/terms" target="_blank" rel="noreferrer">Terms & Conditions</a>. I understand how my business and account information is used to provide SupplyDesk.</span></label>}
         {loginError&&<p className="login-error" role="alert">{loginError}</p>}
         {authNotice&&<p className="login-note" role="status">{authNotice}</p>}
         {resetMode ? (
@@ -1055,6 +1060,7 @@ export default function Home() {
         </>}
       </form>
       <p className="login-note">Dealer and distributor workspaces are separate. Your account type is assigned securely during registration.</p>
+      <nav className="footer-legal-links" aria-label="Legal links"><a href="/info/about">About</a><a href="/info/contact">Contact</a><a href="/info/pricing">Pricing</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/refunds">Refunds</a><a href="/legal/cookies">Cookies</a></nav>
       {loginRole === "dealer" && <p className="login-demo-note">Dealer accounts can sign in whenever they want. Distributor approval is not required for login.</p>}
     </section>
   </main>;
@@ -1151,6 +1157,7 @@ export default function Home() {
                 }}>Remove all photos</button>}
               </div>
             </div>
+            <label className="product-image-rights"><input type="checkbox" required/><span>I confirm that I own or have permission to use the uploaded product images and that they do not violate another party’s rights.</span></label>
             <div className="product-form-actions"><button className="btn btn-primary" type="submit" disabled={productSaving}>{productSaving ? "Saving…" : editingProductId === null ? "Save product" : "Save changes"}</button><button className="btn btn-outline" type="button" disabled={productSaving} onClick={()=>{productDraft.imagePreviews.filter(path=>path.startsWith("blob:")).forEach(path=>URL.revokeObjectURL(path));setProductFormOpen(false);setEditingProductId(null);setProductDraft(emptyProductDraft);setProductError("");}}>Cancel</button></div>
           </form>}
           <div className="product-admin-footer"><span>{products.length} products saved in your catalogue</span><span>Saved products are shared with the assigned dealer catalogue subject to database access rules.</span></div>
@@ -1204,10 +1211,10 @@ export default function Home() {
           </article>
         </section>}
         {role === "dealer" && page === "My Account" && <section className="panel account-panel"><div className="panel-head"><div><h2>Shop profile</h2><p>Details used for order and delivery updates.</p></div></div><label className="form-label">Shop / store name<input value={dealerName} onChange={e=>setDealerName(e.target.value)} /></label><label className="form-label">Contact name<input defaultValue="Shop Owner" /></label><label className="form-label">Mobile number<input placeholder="Enter mobile number" /></label><label className="form-label">Delivery address<textarea placeholder="Shop address, area, city and PIN code" rows={3}/></label><button className="btn btn-primary" onClick={()=>flash("Profile editing is temporarily disabled until the database profile editor is ready.")}>Save profile</button></section>}
-        <footer className="footer"><span>© 2026 SupplyDesk <span className="footer-dot">·</span> Built for better distribution.</span><span><i/> Connected workspace</span></footer>
+        <footer className="footer"><span>© 2026 SupplyDesk <span className="footer-dot">·</span> Built for better distribution.<nav className="footer-legal-links" aria-label="Legal and information links"><a href="/info/about">About</a><a href="/info/contact">Contact</a><a href="/info/pricing">Pricing</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/refunds">Refunds</a><a href="/legal/cookies">Cookies</a><button type="button" onClick={()=>window.dispatchEvent(new Event("supplydesk:open-cookie-preferences"))}>Cookie preferences</button></nav></span><span><i/> Connected workspace</span></footer>
       </div>
     </main>
-    {showCart && <div className="modal-backdrop" onClick={()=>setShowCart(false)}><section className="cart-drawer" onClick={e=>e.stopPropagation()}><div className="drawer-head"><div><span className="eyebrow">DEALER ORDER</span><h2>Your cart <span>({cartCount})</span></h2></div><button className="icon-btn" onClick={()=>setShowCart(false)} aria-label="Close cart"><X size={20}/></button></div>{cart.length===0?<div className="empty-cart"><div className="empty-cart-icon"><ShoppingCart size={25}/></div><h3>Your cart is empty</h3><p>Choose products from the catalogue to build your order.</p><button className="btn btn-primary" onClick={()=>{setShowCart(false);setPage(role === "distributor" ? "Products & Stock" : "Product Catalogue");}}>Browse products</button></div>:<><div className="cart-items">{cart.map(line=><div className="cart-line" key={line.product.id}><div className={`cart-product-icon ${line.product.color}`}>{line.product.mark}</div><div className="cart-line-info"><strong>{line.product.name}</strong><small>{money(line.product.price)} / {line.product.unit}</small><div className="quantity-control"><button onClick={()=>add(line.product,-1)} aria-label="Decrease quantity"><Minus size={13}/></button><span>{line.qty}</span><button onClick={()=>add(line.product,1)} aria-label="Increase quantity"><Plus size={13}/></button></div></div><strong className="line-total">{money(line.qty*line.product.price)}</strong><button className="remove-line" onClick={()=>setCart(old=>old.filter(x=>x.product.id!==line.product.id))} aria-label="Remove product"><X size={15}/></button></div>)}</div><div className="checkout-area"><div className="checkout-note"><CheckCircle2 size={16}/> Stock is checked again when your order is submitted.</div><div className="checkout-total"><span>Order total</span><strong>{money(cartTotal)}</strong></div><div className="checkout-total muted-total"><span>Total cartons / boxes</span><strong>{cartCount}</strong><span className="cart-piece-total">Total individual pieces</span><strong>{cart.reduce((n, line) => n + line.qty * line.product.piecesPerCarton, 0)}</strong></div><button className="btn btn-primary checkout-btn" onClick={placeOrder} disabled={orderBusy}>{orderBusy ? "Placing order…" : "Place order"} <ChevronRight size={17}/></button><p className="demo-warning">Your order will be saved securely and sent to your distributor.</p></div></>}</section></div>}
+    {showCart && <div className="modal-backdrop" onClick={()=>setShowCart(false)}><section className="cart-drawer" onClick={e=>e.stopPropagation()}><div className="drawer-head"><div><span className="eyebrow">DEALER ORDER</span><h2>Your cart <span>({cartCount})</span></h2></div><button className="icon-btn" onClick={()=>setShowCart(false)} aria-label="Close cart"><X size={20}/></button></div>{cart.length===0?<div className="empty-cart"><div className="empty-cart-icon"><ShoppingCart size={25}/></div><h3>Your cart is empty</h3><p>Choose products from the catalogue to build your order.</p><button className="btn btn-primary" onClick={()=>{setShowCart(false);setPage(role === "distributor" ? "Products & Stock" : "Product Catalogue");}}>Browse products</button></div>:<><div className="cart-items">{cart.map(line=><div className="cart-line" key={line.product.id}><div className={`cart-product-icon ${line.product.color}`}>{line.product.mark}</div><div className="cart-line-info"><strong>{line.product.name}</strong><small>{money(line.product.price)} / {line.product.unit}</small><div className="quantity-control"><button onClick={()=>add(line.product,-1)} aria-label="Decrease quantity"><Minus size={13}/></button><span>{line.qty}</span><button onClick={()=>add(line.product,1)} aria-label="Increase quantity"><Plus size={13}/></button></div></div><strong className="line-total">{money(line.qty*line.product.price)}</strong><button className="remove-line" onClick={()=>setCart(old=>old.filter(x=>x.product.id!==line.product.id))} aria-label="Remove product"><X size={15}/></button></div>)}</div><div className="checkout-area"><div className="checkout-note"><CheckCircle2 size={16}/> Stock is checked again when your order is submitted.</div><div className="checkout-total"><span>Order total</span><strong>{money(cartTotal)}</strong></div><div className="checkout-total muted-total"><span>Total cartons / boxes</span><strong>{cartCount}</strong><span className="cart-piece-total">Total individual pieces</span><strong>{cart.reduce((n, line) => n + line.qty * line.product.piecesPerCarton, 0)}</strong></div><label className="checkout-legal-consent"><input type="checkbox" checked={checkoutConsent} onChange={e=>setCheckoutConsent(e.target.checked)}/><span>I confirm the order details and agree to the <a href="/legal/terms" target="_blank" rel="noreferrer">Terms & Conditions</a> and <a href="/legal/refunds" target="_blank" rel="noreferrer">Cancellation & Returns Policy</a>.</span></label><button className="btn btn-primary checkout-btn" onClick={placeOrder} disabled={orderBusy || !checkoutConsent}>{orderBusy ? "Placing order…" : "Place order"} <ChevronRight size={17}/></button><p className="demo-warning">Your order will be saved securely and sent to your distributor.</p></div></>}</section></div>}
     {notice && <div className="toast"><CheckCircle2 size={18}/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss notification"><X size={15}/></button></div>}
   </div>;
 }
