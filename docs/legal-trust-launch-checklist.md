@@ -31,6 +31,16 @@ This checklist tracks the 17-point legal prompt supplied for the pre-launch revi
 16. **Indian law review** — obtain a qualified review of the final terms, privacy notice, consumer/e-commerce applicability, tax disclosures and grievance process for the actual SupplyDesk business model.
 17. **Contact and pricing accuracy** — supply real email, phone, support hours, subscription/access pricing and refund timelines.
 
+## IT Act / SPDI / CERT-In checks
+
+- Confirm whether SupplyDesk or its operator is a body corporate handling SPDI and identify whether it collects directly from individuals or processes it under contract for distributor businesses.
+- Audit authentication, payment, support, telemetry and integrations for passwords, bank/card/payment-instrument details, health information, medical records and biometrics; remove unnecessary collection.
+- Ensure the published Privacy Policy identifies data categories, purposes, disclosures and security practices as required by applicable SPDI Rules.
+- Where SPDI Rules 5–8 apply, implement the required consent/notice, lawful-purpose and necessity checks, withdrawal/opt-out, disclosure and transfer controls, retention, access/correction, grievance handling and documented security programme.
+- Determine whether the IT Act 2021 Intermediary Rules apply to SupplyDesk actual role; document the legal analysis and add required user-facing rules, agreement and grievance details only if applicable.
+- Assess CERT-In coverage; assign an incident point of contact, enable time-synchronised ICT logs, retain required logs securely for 180 days within India, and test the six-hour reporting escalation for reportable incidents.
+- Re-check the DPDP Act section 44(2) commencement and resulting amendment to IT Act section 43A before 13 May 2027; update the policy and controls when the law changes.
+
 ## Required before launch
 
 - Replace every `[ADD ...]` placeholder in `app/legal/[slug]/page.tsx` and `app/info/[slug]/page.tsx`.
