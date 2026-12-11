@@ -12,6 +12,19 @@ The Rules were notified in the Gazette on 13 November 2025. Rules 1, 2 and 17–
 
 For planning, the eighteen-month date is 13 May 2027. As of 9 December 2026, Rule 4 and section 6(9) (Consent Manager registration) have passed their one-year commencement date; SupplyDesk should not describe itself as a registered Consent Manager or offer that regulated service unless it separately qualifies and is registered. The substantive Data Fiduciary duties and rights are scheduled for the eighteen-month phase. The October 2026 Removal of Difficulties Order (S.O. 5458(E)) made textual corrections to sections 9(1) and 10(2)(c)(ii), but did not change the commencement schedule. Do not treat the staged commencement as permission to delay privacy engineering; complete implementation and legal review before the relevant provisions commence.
 
+## Information Technology Act and SPDI transition
+
+As of 11 December 2026, the IT Act, 2000 and the SPDI Rules, 2011 remain relevant during the DPDP transition. Section 44(2) of the DPDP Act, which omits IT Act section 43A, is scheduled to commence eighteen months after the 13 November 2025 notification (calculated as 13 May 2027). Re-check the official commencement position before relying on that date or changing the policy.
+
+- SPDI Rule 4 is scheduled to commence after one year (13 November 2026) and requires a published privacy policy describing practices, categories of personal/sensitive data, purposes, disclosures and reasonable security practices. The website policy now includes a dedicated IT Act/SPDI section.
+- SPDI categories include passwords, specified financial information (including bank-account and payment-instrument details), health information, medical records and biometrics. Confirm whether any production form, provider, log or integration collects or handles these categories. Do not assume that not displaying a field means the service provider never processes it.
+- Where applicable, SPDI Rules 5–8 address lawful/necessary collection, prior consent and notice, use, retention, access/correction, grievance handling, disclosure, transfers and reasonable security practices. The PIB clarification distinguishes a processor providing services under contract to another legal entity from a body corporate collecting SPDI directly from the individual; map the actual contracts and roles with counsel.
+- Section 43A liability and section 72A unlawful disclosure risks should be assessed while those provisions remain applicable.
+- CERT-In Directions under section 70B may require covered entities to report specified cyber incidents within six hours and retain ICT logs securely for 180 days within India. This is a security-log obligation, not a blanket 180-day retention period for all personal data.
+- Assess whether SupplyDesk is an intermediary under the IT Act and 2021 Intermediary Rules from its actual technical role, contractual relationships and features. Do not assert that the Rules apply or do not apply solely from the product software-only label.
+
+The current policy text is a disclosure draft. Production data-flow verification, contracts, security evidence and Indian legal review remain required.
+
 ## Data inventory observed in repository
 
 | Area | Personal data or potentially identifying data |
