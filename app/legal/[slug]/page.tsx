@@ -12,7 +12,7 @@ const pages: Record<string, { title: string; intro: string; sections: { heading:
       { heading: "Your data rights and how to exercise them", body: "You may request access to information about your personal data, correction or completion, erasure where retention is not required by law, withdrawal of consent where consent is the basis for processing, and grievance redressal. You may also nominate another person to exercise your rights in the event of death or incapacity, as provided by applicable law. Sign in and use the Privacy Centre at /privacy-center to submit a request and download the account-data export currently available. Requests are reviewed by the operator; submission does not automatically erase records or cancel an order. Grievances must be resolved within a published period not exceeding 90 days. You may escalate an unresolved grievance through the Data Protection Board's applicable complaint mechanism. The operator must publish the current Board route and monitored grievance contact before launch." },
       { heading: "Children and guardian data", body: "SupplyDesk is intended for adult business users. Do not create an account for a person under 18 or submit a child's personal data. The operator must implement an age and guardian-consent process if the service ever knowingly processes children's personal data or data of persons who require a lawful guardian." },
       { heading: "Contact and grievance", body: "Business/legal name: [ADD REGISTERED BUSINESS NAME]. Grievance contact/officer: [ADD DESIGNATED NAME OR ROLE]. Email: [ADD MONITORED PRIVACY/GRIEVANCE EMAIL]. Postal address: [ADD BUSINESS ADDRESS]. These details must be completed and monitored before launch." },
-      { heading: "Policy updates", body: "We may update this notice when the service or legal requirements change. The effective date and material changes should be shown here: [ADD EFFECTIVE DATE]." }
+      { heading: "Policy updates", body: "Effective date: 11 December 2026. We may update this notice when the service or legal requirements change. We will publish the effective date and a summary of material changes whenever this notice is updated." }
     ]
   },
   terms: {
@@ -60,7 +60,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
     <h1>{page.title}</h1><p className="legal-intro">{page.intro}</p>
     <div className="legal-review-note"><strong>Pre-launch review required</strong><span>Replace every [ADD ...] placeholder, confirm the actual data flows and have the final policy reviewed for your business before launch.</span></div>
     {page.sections.map(section => <section className="legal-section" key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
-    <p className="legal-updated">Last reviewed: [ADD EFFECTIVE DATE]</p>
+    <p className="legal-updated">Last updated: 11 December 2026</p>
     <Link className="legal-back" href="/">Return to workspace</Link>
   </article></main>;
 }
