@@ -1,6 +1,6 @@
 # SupplyDesk — DPDP implementation status
 
-Last engineering review: 9 December 2026  
+Last engineering review: 11 December 2026  
 Scope: repository branch `supplydesk-interface-v2`  
 Status: **implementation in progress — not certified compliant**
 
@@ -40,6 +40,13 @@ This inventory is based on the repository schema and source code, not a live pro
 - Added an internal processor register table with contract and transfer-review status fields.
 - Added profile field protections in the migration to prevent client-side role changes and dealer reassignment between distributors.
 - Expanded the privacy notice to itemise data categories, purposes, sharing, rights and retention caveats.
+
+## Operational requirements and implementation gates
+
+- Grievances must be handled through a published process with an appropriate resolution period not exceeding 90 days under Rule 14(3). The application currently records requests but has no restricted operator queue, assignment, SLA tracking, response delivery or closure evidence; this remains a launch blocker.
+- Publish a working contact channel for the person who answers processing questions. The legal identity, address and monitored grievance contact remain owner-supplied inputs and must not be fabricated.
+- The Board complaint route must be described in the notice using the official mechanism available at launch; verify the current Board process and link before publication.
+- Rules 6 and 7 require concrete safeguards and breach response, not merely database tables. The incident register is not detection, notification or a tested response process.
 
 ## Remaining work — required before claiming compliance
 
@@ -110,3 +117,19 @@ The migration has not been applied to the live Supabase database by this reposit
 ## Verification
 
 The repository changes must pass the branch's GitHub Actions build workflow and functional tests. The Privacy Centre is only a request intake and export interface; it does not itself complete the operator's legal obligations. Do not advertise SupplyDesk as DPDP-compliant until the remaining operational, provider, legal and production-database checks are completed and evidenced.
+
+
+## Incident response runbook (minimum operational procedure)
+
+1. **Report and preserve:** route suspected personal-data incidents immediately to the designated security/privacy owner. Preserve relevant application, database, hosting and identity-provider logs; restrict access to evidence.
+2. **Contain:** revoke exposed credentials/tokens, isolate affected integrations or accounts, close the access path and preserve service continuity where safe.
+3. **Assess:** record discovery time, likely start/end, systems, data categories, affected people, processors, geography, consequences and confidence level. Do not wait for a complete investigation before escalating.
+4. **Notify:** when Rule 7 applies, notify affected Data Principals without delay with the nature/extent/timing, likely consequences, mitigation, protective steps and a contact person. Notify the Board without delay and provide the detailed follow-up within 72 hours, unless the Board grants more time.
+5. **Remediate:** document root cause, corrective controls, processor actions, recovery validation and recurrence prevention.
+6. **Close and learn:** retain decision records, notification evidence, timelines and approvals; run a post-incident review and update risk controls.
+
+This runbook is a documented procedure only. SupplyDesk still needs a named incident owner, monitored reporting channel, alerting/log integrations, notification templates, escalation coverage and a tabletop test before it can be treated as operational.
+
+## Release gates
+
+Do not launch or claim compliance until all of the following are evidenced: (a) legal operator and Data Fiduciary role confirmed; (b) legal notice and grievance details completed and reviewed; (c) actual production data inventory and processor/region register verified; (d) production schema migration reviewed and applied with backup; (e) request queue and consent withdrawal operational; (f) approved retention schedule and tested deletion/legal-hold workflows; (g) security safeguards and one-year log retention configured; (h) incident response and statutory notification process tested; (i) access-control, export, correction and erasure tests pass for dealer and distributor roles; and (j) counsel review completed.
