@@ -60,7 +60,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
     <h1>{page.title}</h1><p className="legal-intro">{page.intro}</p>
     <div className="legal-review-note"><strong>Pre-launch review required</strong><span>Replace every [ADD ...] placeholder, confirm the actual data flows and have the final policy reviewed for your business before launch.</span></div>
     {page.sections.map(section => <section className="legal-section" key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
-    <p className="legal-updated">Last updated: 11 December 2026</p>
+    <p className="legal-updated">Last updated: 11 December 2026 · Next scheduled review: 11 April 2027</p>
     <Link className="legal-back" href="/">Return to workspace</Link>
   </article></main>;
 }
