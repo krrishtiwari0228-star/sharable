@@ -47,3 +47,33 @@
 .privacy-error{padding:10px 12px;border-radius:9px;background:#fff1ef;color:#9b3025;font-size:12px}
 .privacy-contact-note{font-size:11px;line-height:1.7;color:#77869a}.privacy-contact-note a{color:#087b80;font-weight:700}
 @media(max-width:600px){.privacy-export-row{align-items:flex-start;flex-direction:column}.privacy-action{width:100%}.privacy-request-item>div{align-items:flex-start;flex-direction:column}}
+
+
+/* Keep consent checkboxes compact inside the auth form's full-width input styles. */
+.login-form .legal-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.login-form .legal-consent-row input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: checkbox;
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  accent-color: #087d83;
+  box-shadow: none;
+}
+.login-form .legal-consent-row input[type="checkbox"]:focus {
+  outline: 2px solid #087d83;
+  outline-offset: 2px;
+  box-shadow: none;
+}
