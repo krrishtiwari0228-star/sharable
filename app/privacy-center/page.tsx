@@ -105,7 +105,7 @@ export default function PrivacyCenterPage() {
     <span className="legal-eyebrow">SUPPLYDESK · DATA RIGHTS</span>
     <h1>Privacy Centre</h1>
     <p className="legal-intro">Use this page to request a copy of your personal data, ask us to correct or erase it, withdraw consent where consent is the basis for processing, or raise a privacy grievance.</p>
-    <div className="legal-review-note"><strong>Important</strong><span>Some order, tax, accounting or dispute records may need to be retained where required by law. Submitting a request does not automatically delete records or cancel an order. The privacy team will review the request and respond.</span></div>
+    <div className="legal-review-note"><strong>Important</strong><span>Some order, tax, accounting or dispute records may need to be retained where required by law. Submitting a request does not automatically delete records or cancel an order. Grievances are to be resolved within the published period, which must not exceed 90 days. The operator must staff and monitor the grievance process; this form currently records requests but does not itself complete them.</span></div>
     <div className="privacy-export-row"><div><strong>Download your data</strong><p>Prepare a JSON copy of personal account and workspace information available to your signed-in account.</p></div><button type="button" className="privacy-action" onClick={downloadExport}>Download my data</button></div>
     <form className="privacy-request-form" onSubmit={submitRequest}>
       <h2>Submit a privacy request</h2>
