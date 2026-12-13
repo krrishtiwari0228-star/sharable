@@ -1,41 +1,56 @@
-# SupplyDesk — Wholesale Dealer & Distributor Ordering
+# SupplyDesk
 
-A responsive B2B wholesale ordering prototype for crockery, glassware, kitchenware, homeware and storage products.
+A B2B wholesale ordering prototype for homeware distributors and their retail dealers. SupplyDesk gives each distributor a catalogue and workspace, while dealers browse products and prepare carton-based orders.
 
-## Business model
-- Every distributor has a separate dealer-facing catalogue/portal, mapped to that distributor's tenant.
-- Dealers see only the products and orders belonging to their assigned distributor.
-- Dealers place wholesale orders by box/carton, can review what they ordered, and can cancel pending orders or request cancellation after confirmation.
-- Distributors review incoming orders, confirm or reject them, process/dispatch orders, handle cancellation requests, manage dealers and products, and export delivered-order reports.
-- Products include brand, SKU, wholesale price, package unit, pieces per package, minimum order quantity and available stock.
-- Optional dealer inventory tracking is represented in the database design for goods received, sold onward, damaged or adjusted.
-- A platform-owner role is included in the schema design for managing multiple distributor tenants.
+> Portfolio project built with Next.js, TypeScript, and Supabase.
 
-## Current implementation status
-- Supabase Auth is wired into dealer signup and login. Auth users are provisioned with matching profile rows by a database trigger; a restricted self-repair function can recreate a missing dealer profile without granting admin access.
-- Dealer and administrator entry are separate in the UI. The application routes based on the role stored in `public.profiles`, not a role supplied by the browser. A separate administrator Auth user and distributor business row must be provisioned with `supabase/setup_distributor_admin.sql`.
-- Distributor product creation and editing are wired to Supabase: names, SKU, category, brand, image URL, unit, pack size, minimum order, price and stock are saved to the live product/category tables. This requires the separate admin account and distributor business to be provisioned first; no distributor/product records currently exist in the live database.
-- Cart, orders, order status, sales export and notifications remain a demo/prototype and are not yet persisted as real business transactions.
+## The problem
+
+Small distributors often share product catalogues as PDFs and manage dealer orders across spreadsheets and messages. SupplyDesk explores a clearer workflow: maintain a product catalogue, give dealers a dedicated ordering space, and let the distributor manage products and incoming orders from one place.
+
+## What works today
+
+- Supabase authentication for dealer signup and login.
+- Role-based routing using the profile stored in Supabase.
+- Distributor product and category management, including SKU, pack size, minimum quantity, price, stock, and product images.
+- Separate dealer and distributor areas.
+- A responsive Next.js app with a PWA shell.
+
+The PDF catalogue import is being developed in [PR #2](https://github.com/krrishtiwari0228-star/sharable/pull/2). It extracts likely product details and photos from a catalogue, lets the distributor review uncertain fields, and imports approved rows in batches.
+
+## Project status
+
+This is a prototype, not production ordering software. Product management is connected to Supabase, but orders, order status changes, sales exports, and notifications are still demo flows. The app needs Supabase configuration and administrator/distributor provisioning before those connected screens can be explored.
+
+Before real business use, the project still needs tested tenant isolation and row-level security, server-side order and inventory transactions, and automated coverage for authorization and stock races. See the setup notes below and the SQL files in `supabase/`.
 
 ## Stack
-- Next.js App Router + TypeScript
-- Supabase Auth, PostgreSQL, Realtime and Storage (backend setup still required)
+
+- Next.js App Router and React
+- TypeScript
+- Supabase Auth and PostgreSQL
+- Vitest and ESLint
 - Vercel deployment target
 
-## Local setup
-1. Install Node.js LTS and Git.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` and add your Supabase project URL and anon key.
-4. Run `npm run dev`.
+## Run locally
 
-## Required before real business use
-1. Configure Supabase Auth and distributor/dealer account onboarding.
-2. Implement and test least-privilege Row Level Security policies for every table.
-3. Implement server-side order creation, confirmation, rejection, cancellation, inventory reservation/release, dispatch and delivery transactions.
-4. Validate stock, package units, minimum quantities and price on the server; snapshot prices and discounts into order items.
-5. Ensure each order is visible only to its assigned dealer and distributor, and each dealer catalogue is limited to its assigned distributor.
-6. Add automated tests for tenant isolation, authorization, order status transitions and stock race conditions.
-7. Configure real notifications and audit logs. Add invoice/payment integrations only after requirements are finalized.
-8. Never expose a Supabase service-role key in client code.
+1. Install Node.js LTS.
+2. Install dependencies with `npm install`.
+3. Copy `.env.example` to `.env.local` and set the Supabase project URL and anon key.
+4. Configure the Supabase schema and provision a distributor administrator using the relevant SQL in `supabase/`.
+5. Start the app with `npm run dev`.
 
-The updated `supabase/schema.sql` is a new-project schema design. Review it before applying to any existing database; it is not a migration for a database that already contains production data.
+Use `npm run lint`, `npm test`, and `npm run build` for local checks.
+
+## Project structure
+
+- `app/` — routes, screens, and shared UI
+- `lib/` — Supabase clients and application helpers
+- `supabase/` — schema, setup, and database scripts
+- `tests/` — automated tests
+
+## Security notes
+
+- Never put a Supabase service-role key in browser code.
+- Review database policies and migrations before applying them to an existing project.
+- Do not use this prototype with real dealer or order data until tenant access rules and transactional order handling have been implemented and tested.
